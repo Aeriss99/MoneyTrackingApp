@@ -195,8 +195,8 @@ const filteredList = computed(() => {
   if (search.value) {
     const q = search.value.toLowerCase();
     result = result.filter((t) =>
-      t.description.toLowerCase().includes(q) ||
-      t.category.toLowerCase().includes(q) ||
+      (t.description || "").toLowerCase().includes(q) ||
+      (t.category || "").toLowerCase().includes(q) ||
       (t.account_name || "").toLowerCase().includes(q) ||
       (t.note || "").toLowerCase().includes(q)
     );
