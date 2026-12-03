@@ -85,7 +85,7 @@ async function handleRestoreUpload(e) {
   reader.onload = async (event) => {
     try {
       const backupData = JSON.parse(event.target.result);
-      if (!backupData.transactions) {
+      if (!Array.isArray(backupData?.transactions) || (backupData.budgets && !Array.isArray(backupData.budgets))) {
         toast.show("Format file backup tidak valid.", "error");
         return;
       }
