@@ -1,86 +1,61 @@
-# 💸 Lingz99 Finance v2 — Money Tracking App
+# 💸 Lingz99 Finance — Money Tracking App
 
-Modern money tracker with **Neobrutalism UI**, cartoon illustrations, and full-stack architecture.
+Aplikasi pencatat keuangan pribadi dengan tampilan **Neobrutalism**, ilustrasi kartun, dan grafik. Berjalan sepenuhnya di browser: tanpa server, data tersimpan di perangkat kamu sendiri.
 
 ## Tech Stack
-- **Frontend:** Vue 3 + Vite + Tailwind CSS + Chart.js + Pinia
-- **Backend:** Express.js + SQLite (better-sqlite3)
-- **Auth:** Firebase Google Sign-In (client-side only)
-- **Theme:** Neobrutalism Modern UI
+- **Frontend:** Vue 3 + Vite + Tailwind CSS + Chart.js + Pinia + Vue Router
+- **Penyimpanan:** `localStorage` browser (tanpa backend)
+- **Login:** Telegram Login Widget, atau mode Demo tanpa akun
+- **Deploy:** GitHub Pages lewat GitHub Actions (`.github/workflows/deploy.yml`)
 
-## Quick Start
+## Fitur
+- 💰 Tambah, edit, dan hapus transaksi pemasukan/pengeluaran
+- 🗂️ Beberapa akun/dompet (Cash, Bank, dll.) dengan saldo masing-masing
+- 📊 Grafik pengeluaran per kategori (doughnut) dan tren bulanan (bar)
+- 🎯 Budget per kategori per bulan
+- 🔍 Cari, filter (tipe, akun, tanggal, nominal), dan urutkan transaksi
+- 💾 Backup & restore data ke file JSON
+- 🌙 Mode gelap
+- 📱 Responsif untuk HP
+- 📄 Impor mutasi PDF *(masih demo: belum membaca isi PDF, hanya menampilkan contoh data)*
 
-### 1. Install Dependencies
+## Menjalankan di Komputer
+
 ```bash
-cd client && npm install
-cd ../server && npm install
-cd ..
-```
-
-### 2. Start Backend (Terminal 1)
-```bash
-cd server
-node index.js
-```
-Server runs on `http://localhost:3001`
-
-### 3. Start Frontend (Terminal 2)
-```bash
-cd client
+npm install
 npm run dev
 ```
-App runs on `http://localhost:5173`
 
-### 4. Open Browser
-```
-http://localhost:5173
-```
+Buka `http://localhost:5173`, lalu klik **Masuk sebagai Guest (Demo)** untuk mencoba tanpa login.
 
-## Project Structure
-```
-MoneyTrackingApp-v2/
-├── client/                   # Vue 3 Frontend
-│   ├── src/
-│   │   ├── components/       # Reusable UI components
-│   │   │   ├── MoneyHeroSvg.vue       # Login hero illustration
-│   │   │   ├── WalletCharacterSvg.vue # Dashboard mascot
-│   │   │   ├── StatsCards.vue         # Summary cards
-│   │   │   ├── TransactionForm.vue    # Add/Edit form
-│   │   │   ├── TransactionList.vue    # Transaction list + filter
-│   │   │   ├── ExpenseChart.vue       # Doughnut chart
-│   │   │   ├── MonthlyTrendChart.vue  # Bar chart
-│   │   │   └── ToastNotification.vue  # Toast messages
-│   │   ├── views/
-│   │   │   ├── LoginView.vue          # Login page
-│   │   │   └── DashboardView.vue      # Main dashboard
-│   │   ├── stores/            # Pinia state management
-│   │   ├── router/            # Vue Router
-│   │   └── styles/            # Tailwind + neobrutalism CSS
-│   └── index.html
-├── server/                    # Express Backend
-│   ├── db/database.js         # SQLite setup + schema
-│   ├── routes/transactions.js # REST API endpoints
-│   └── index.js               # Server entry
-└── README.md
+Build untuk produksi:
+
+```bash
+npm run build   # hasil di folder dist/
+npm run preview # coba hasil build
 ```
 
-## API Endpoints
-| Method | Endpoint | Description |
-|--------|----------|-------------|
-| POST | `/api/auth/sync` | Sync Firebase user to local DB |
-| GET | `/api/transactions/:userId` | Get all transactions |
-| POST | `/api/transactions` | Create transaction |
-| PUT | `/api/transactions/:id` | Update transaction |
-| DELETE | `/api/transactions/:id` | Delete transaction |
-| GET | `/api/stats/:userId` | Get dashboard stats |
+## Login Telegram
+Username bot diatur di `src/views/LoginView.vue` (`TELEGRAM_BOT_USERNAME`). Agar widget login muncul, daftarkan domain website ke bot lewat **@BotFather** → `/setdomain`.
 
-## Features
-- 🔐 Google Login (Firebase Auth)
-- 💰 Add/Edit/Delete transactions
-- 📊 Expense by category chart (Doughnut)
-- 📈 Monthly trend chart (Bar)
-- 🔍 Search & filter transactions
-- 💸 Auto Rupiah formatting
-- 🎨 Neobrutalism modern UI with cartoon illustrations
-- 📱 Fully responsive (mobile-friendly)
-- ⚡ Lightweight — SQLite (no heavy DB server needed)
+## Deploy
+Setiap push ke `main` otomatis di-build dan diterbitkan ke GitHub Pages (branch `gh-pages`).
+
+## Struktur Proyek
+```
+├── index.html
+├── src/
+│   ├── main.js
+│   ├── App.vue
+│   ├── router/index.js        # Rute login & dashboard
+│   ├── stores/                # Pinia: auth, transactions, budget, toast
+│   ├── utils/storage.js       # Baca localStorage dengan aman
+│   ├── views/                 # LoginView, DashboardView
+│   ├── components/            # Form, daftar, grafik, budget, backup, ilustrasi
+│   └── styles/main.css        # Tailwind + gaya neobrutalism
+├── tailwind.config.js
+└── vite.config.js
+```
+
+## Catatan Data
+Data hanya tersimpan di browser yang kamu pakai. Membersihkan data browser atau pindah perangkat akan menghilangkan data, jadi gunakan fitur **Backup** secara berkala.
