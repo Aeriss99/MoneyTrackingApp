@@ -1,15 +1,14 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import { readJSON } from "../utils/storage.js";
 
 export const useBudgetStore = defineStore("budget", () => {
   const budgets = ref([]);
   const isLoading = ref(false);
 
   function loadFromStorage() {
-    const saved = localStorage.getItem("mt:budgets");
-    if (saved) {
-      budgets.value = JSON.parse(saved);
-    }
+    const saved = readJSON("mt:budgets", []);
+    budgets.value = Array.isArray(saved) ? saved : [];
   }
 
   function saveToStorage() {

@@ -1,13 +1,13 @@
 import { defineStore } from "pinia";
 import { ref } from "vue";
+import { readJSON } from "../utils/storage.js";
 
 export const useAuthStore = defineStore("auth", () => {
   const user = ref(loadUserFromStorage());
   const isLoading = ref(false);
 
   function loadUserFromStorage() {
-    const saved = localStorage.getItem("mt:user");
-    return saved ? JSON.parse(saved) : null;
+    return readJSON("mt:user", null);
   }
 
   async function loginWithTelegram(telegramUser) {
