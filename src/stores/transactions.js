@@ -1,6 +1,15 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
 
+// ID unik berurutan. Date.now() + angka acak bisa bentrok kalau banyak transaksi
+// dibuat di milidetik yang sama (misalnya saat impor massal).
+let lastId = 0;
+function generateId(existing = []) {
+  const maxExisting = existing.reduce((max, t) => (typeof t.id === "number" && t.id > max ? t.id : max), 0);
+  lastId = Math.max(Date.now(), lastId + 1, maxExisting + 1);
+  return lastId;
+}
+
 export const useTransactionStore = defineStore("transactions", () => {
   const transactions = ref([]);
   const stats = ref(null);
@@ -34,7 +43,7 @@ export const useTransactionStore = defineStore("transactions", () => {
   async function addTransaction(payload) {
     const newTx = {
       ...payload,
-      id: Date.now() + Math.floor(Math.random() * 1000), // Simple unique ID
+      id: generateId(transactions.value),
       created_at: new Date().toISOString()
     };
     transactions.value.unshift(newTx);
@@ -123,7 +132,7 @@ export const useTransactionStore = defineStore("transactions", () => {
   function bulkAddTransactions(newTxs) {
     const formatted = newTxs.map(tx => ({
       ...tx,
-      id: Date.now() + Math.floor(Math.random() * 10000),
+      id: generateId(transactions.value),
       created_at: new Date().toISOString()
     }));
     transactions.value = [...formatted, ...transactions.value];
