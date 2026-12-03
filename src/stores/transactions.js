@@ -1,5 +1,6 @@
 import { defineStore } from "pinia";
 import { ref, computed } from "vue";
+import { readJSON } from "../utils/storage.js";
 
 // ID unik berurutan. Date.now() + angka acak bisa bentrok kalau banyak transaksi
 // dibuat di milidetik yang sama (misalnya saat impor massal).
@@ -17,10 +18,8 @@ export const useTransactionStore = defineStore("transactions", () => {
 
   // Load from local storage directly
   function loadFromStorage() {
-    const saved = localStorage.getItem("mt:transactions");
-    if (saved) {
-      transactions.value = JSON.parse(saved);
-    }
+    const saved = readJSON("mt:transactions", []);
+    transactions.value = Array.isArray(saved) ? saved : [];
   }
 
   function saveToStorage() {
